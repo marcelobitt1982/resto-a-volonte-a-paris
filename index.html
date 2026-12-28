@@ -76,7 +76,11 @@
   .boutons button.agenda.dedans{background:linear-gradient(135deg,#f5c542,#e8912d);color:#3a2400;border-color:#ffe9b0}
 
   /* Fundo campo verde estilo Windows XP (recriado em CSS, sem a imagem original) */
-  body{background-color:#3f9be0;background-image:radial-gradient(ellipse 120% 55% at 18% 118%,#7ed957 0%,#4caf2e 42%,transparent 72%),radial-gradient(ellipse 130% 60% at 88% 122%,#8ee063 0%,#57b93a 45%,transparent 75%),linear-gradient(180deg,#0f6fc4 0%,#2f9be8 22%,#6fc3f7 45%,#b8e6fd 62%,#d8f4ff 72%,#8ee063 86%,#3f9e26 100%);background-size:100% 100%;background-repeat:no-repeat;background-attachment:fixed}
+  body{background-color:#2f9be8}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#2f9be8;background-image:radial-gradient(circle at 82% 8%,rgba(255,250,200,.85),rgba(255,250,200,0) 26%),radial-gradient(ellipse 125% 52% at 12% 108%,#8ee063 0%,#55b832 45%,rgba(85,184,50,0) 72%),radial-gradient(ellipse 135% 58% at 92% 112%,#a4e878 0%,#63c53d 48%,rgba(99,197,61,0) 75%),linear-gradient(180deg,#0a6ec9 0%,#1593e6 24%,#45b2f2 42%,#8fd4fb 55%,#c9efff 62%,#79d94f 70%,#46a828 86%,#2f8a1c 100%);background-size:100% 100%;background-repeat:no-repeat}
+  .nuvens .camada{height:62%;background-size:1200px 100%}
+  .nuvens .c1{opacity:.95}
+  .nuvens .c2{opacity:.75}
   header{padding:14px 12px 4px;background:transparent}
   .logo{display:block;height:auto;margin:0 auto;object-fit:contain;width:min(640px,94%);background:#000;border:3px solid #f5c542;border-radius:22px;box-shadow:0 14px 38px rgba(0,40,10,.45),inset 0 0 0 2px rgba(0,0,0,.9),0 0 0 5px rgba(245,197,66,.25);-webkit-mask-image:none;mask-image:none}
   .sous-titre{color:#fff;text-shadow:0 1px 8px rgba(0,50,20,.75);font-weight:bold}
