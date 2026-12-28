@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resto à volonté à Paris</title>
-<meta name="description" content="Resto à volonté à Paris : restaurants à volonté par cuisine : chinois, japonais, libanais, italien, coréen et brunch. Prix, adresse et métro le plus proche.">
+<meta name="description" content="Resto à volonté à Paris : restaurants à volonté par cuisine : chinois, japonais, libanais, italien, coréen, indien, français et brunch. Prix, adresse et métro le plus proche.">
 <style>
   :root{--bleu-ciel:#4aa8f0;--bleu-fonce:#0b5f9e;--noir:#111;--blanc:#fff;--dore:#f5c542}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -72,6 +72,15 @@
   .agenda-bande .compte.plein{background:linear-gradient(135deg,#f5c542,#e8912d);color:#3a2400;font-size:17px;border-color:#ffe9b0}
   .boutons button.agenda{flex:1 1 100%;font-weight:bold;font-size:16px;padding:13px 6px;border-radius:12px;cursor:pointer;background:rgba(245,197,66,.16);color:var(--blanc);border:1.5px solid rgba(245,197,66,.9)}
   .boutons button.agenda.dedans{background:linear-gradient(135deg,#f5c542,#e8912d);color:#3a2400;border-color:#ffe9b0}
+
+  /* Fundo campo verde estilo Windows XP (recriado em CSS, sem a imagem original) */
+  body{background-color:#3f9be0;background-image:radial-gradient(ellipse 120% 55% at 18% 118%,#7ed957 0%,#4caf2e 42%,transparent 72%),radial-gradient(ellipse 130% 60% at 88% 122%,#8ee063 0%,#57b93a 45%,transparent 75%),linear-gradient(180deg,#1e7fd6 0%,#4aa8f0 34%,#9fd7f7 58%,#cdeffd 68%,#8ee063 82%,#3f9e26 100%);background-size:100% 100%;background-repeat:no-repeat;background-attachment:fixed}
+  header{padding:14px 12px 4px}
+  .logo{width:min(640px,94%);background:#000;border:3px solid #f5c542;border-radius:22px;box-shadow:0 14px 38px rgba(0,40,10,.45),inset 0 0 0 2px rgba(0,0,0,.9),0 0 0 5px rgba(245,197,66,.25);-webkit-mask-image:none;mask-image:none}
+  .sous-titre{color:#fff;text-shadow:0 1px 8px rgba(0,50,20,.75);font-weight:bold}
+  .semaine,.menu button,.carte,.agenda-bande{background:linear-gradient(135deg,rgba(4,46,24,.72),rgba(4,46,24,.58) 55%,rgba(4,46,24,.68));border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,40,10,.40),inset 0 1px 0 rgba(255,255,255,.35)}
+  h2.titre{text-shadow:0 2px 12px rgba(0,50,20,.85),0 1px 4px rgba(0,50,20,.85)}
+  footer{color:#fff;text-shadow:0 1px 8px rgba(0,50,20,.8)}
 </style>
 </head>
 <body>
@@ -154,6 +163,50 @@ const RESTAURANTS = [
   "lien": "https://buffetgrandpacific.fr/"
  },
  {
+  "nom": "La Croisière",
+  "categorie": "chinois",
+  "formule": "Buffet à volonté chinois, japonais et fruits de mer, desserts maison",
+  "prix": "Midi 17,90 € · Soir 24,90 €",
+  "adresse": "Centre commercial Paddock Paris Est, 60 avenue Gaston Roussel, 93230 Romainville",
+  "arrondissement": "Romainville (93)",
+  "metro": "Bobigny – Pantin – Raymond Queneau (ligne 5)",
+  "photo": "https://lacroisiere93.com/assets/img/buffet-wok-cuisine-chinoise.webp",
+  "lien": "https://lacroisiere93.com/"
+ },
+ {
+  "nom": "Qian Xi",
+  "categorie": "chinois",
+  "formule": "Fondue chinoise sichuanaise à volonté, servie à table",
+  "prix": "Midi 29,90 € · Soir 32,90 €",
+  "adresse": "19 rue des Halles, 75001 Paris",
+  "arrondissement": "Paris 1er",
+  "metro": "Les Halles (ligne 4)",
+  "photo": "https://assets.joinoko.com/legacy/8dc463878fba26202116f21e/y8yStr7TPrEZgLHxq.jpg",
+  "lien": "https://qianxi.fr/menu"
+ },
+ {
+  "nom": "Yu Xiang Ting",
+  "categorie": "chinois",
+  "formule": "Fondue chinoise à volonté sur tapis roulant, mini hot-pot individuel",
+  "prix": "29,90 € midi et soir",
+  "adresse": "2 rue du Ponceau, 75002 Paris",
+  "arrondissement": "Paris 2e",
+  "metro": "Réaumur – Sébastopol (lignes 3 et 4)",
+  "photo": "https://yuxiangting.fr/assets/97ffa693dff3e199.webp",
+  "lien": "https://yuxiangting.fr/"
+ },
+ {
+  "nom": "Dragon Wok",
+  "categorie": "chinois",
+  "formule": "Street food asiatique halal à volonté : entrées, wok et plats, sushis le soir",
+  "prix": "Midi week-end 17,90 € · Soir 22,90 €",
+  "adresse": "108 avenue de Flandre, 75019 Paris",
+  "arrondissement": "Paris 19e",
+  "metro": "Crimée (ligne 7)",
+  "photo": "https://www.dragonwok.fr/img/dragon/bol-riz.jpg",
+  "lien": "https://www.dragonwok.fr/"
+ },
+ {
   "nom": "Sushi House",
   "categorie": "japonais",
   "formule": "Japonais à volonté servi à table, commande sur iPad, plus de 120 plats",
@@ -229,6 +282,83 @@ const RESTAURANTS = [
   "metro": "Saint-Augustin (ligne 9)",
   "photo": "https://framerusercontent.com/images/3TUCIvF5wnSEh0Vxigb0r56zss.webp?width=720&height=1079",
   "lien": "https://sushiclub-haussmann.fr/"
+ },
+ {
+  "nom": "Pan Asie",
+  "categorie": "japonais",
+  "formule": "Buffet japonais et asiatique à volonté : sushis, brochettes, gyozas",
+  "prix": "Midi 15,90 € · Soir 21,90 €",
+  "adresse": "13 rue Saint-Séverin, 75005 Paris",
+  "arrondissement": "Paris 5e",
+  "metro": "Saint-Michel (ligne 4)",
+  "photo": "https://assets.joinoko.com/legacy/8102264d8255bd6f11a20108/b3544a00-587c-11f0-915d-8f5c1f522037.png",
+  "lien": "https://panasie.fr/menu"
+ },
+ {
+  "nom": "Sushi Magic",
+  "categorie": "japonais",
+  "formule": "Sushis, makis et brochettes à volonté au buffet",
+  "prix": "Midi 14,90 € · Soir et week-end 19,90 €",
+  "adresse": "105 rue de Tolbiac, 75013 Paris",
+  "arrondissement": "Paris 13e",
+  "metro": "Olympiades (ligne 14)",
+  "photo": "https://sushimagic13.fr/images/dish1.webp",
+  "lien": "https://sushimagic13.fr/"
+ },
+ {
+  "nom": "Sushi Mina",
+  "categorie": "japonais",
+  "formule": "Sushis et brochettes à volonté, commande à table",
+  "prix": "Midi 17,95 € · Soir 23,95 €",
+  "adresse": "8 rue de la Grange Batelière, 75009 Paris",
+  "arrondissement": "Paris 9e",
+  "metro": "Richelieu – Drouot (lignes 8 et 9)",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Typical_japanese_sushi_set.jpg/960px-Typical_japanese_sushi_set.jpg",
+  "lien": "https://sushimina.fr/fr/menu"
+ },
+ {
+  "nom": "Yume House",
+  "categorie": "japonais",
+  "formule": "Japonais à volonté commandé sur tablette, préparé à la minute",
+  "prix": "Midi 22,90 € · Soir dès 29,90 €",
+  "adresse": "7 place Jean-Michel Basquiat, 75013 Paris",
+  "arrondissement": "Paris 13e",
+  "metro": "Bibliothèque François-Mitterrand (ligne 14)",
+  "photo": "https://framerusercontent.com/images/w8TQIOsfe94pUFjgVGniwS0iz8k.jpg?width=1200&height=700",
+  "lien": "https://yumehouse.fr/"
+ },
+ {
+  "nom": "Shinko Madeleine",
+  "categorie": "japonais",
+  "formule": "Japonais semi-gastronomique à volonté, 5 tours de 5 plats",
+  "prix": "Midi 24,90 € · Soir dès 42,90 €",
+  "adresse": "21 rue Vignon, 75008 Paris",
+  "arrondissement": "Paris 8e",
+  "metro": "Madeleine (lignes 8, 12 et 14)",
+  "photo": "https://framerusercontent.com/images/oeWmxuUToccQlFmt3Gf0zRRkoro.jpg?width=1100&height=1649",
+  "lien": "https://shinkoparis.com/"
+ },
+ {
+  "nom": "Shinko Opéra",
+  "categorie": "japonais",
+  "formule": "Japonais semi-gastronomique à volonté, 5 tours de 5 plats",
+  "prix": "Midi 29,90 € · Soir 52,90 €",
+  "adresse": "27 boulevard des Italiens, 75002 Paris",
+  "arrondissement": "Paris 2e",
+  "metro": "Opéra (lignes 3, 7 et 8)",
+  "photo": "https://framerusercontent.com/images/E0v0Xu9HhRtjinynuh1Iho25RoY.jpg?width=850&height=1274",
+  "lien": "https://shinkoparis.com/"
+ },
+ {
+  "nom": "Sushi Club Porte Maillot",
+  "categorie": "japonais",
+  "formule": "Japonais à volonté servi à table, commande sur tablette",
+  "prix": "Midi 28 € · Soir 48 €",
+  "adresse": "81 boulevard Gouvion-Saint-Cyr, 75017 Paris",
+  "arrondissement": "Paris 17e",
+  "metro": "Porte Maillot (ligne 1)",
+  "photo": "https://framerusercontent.com/images/2NRE6WYRD8lFAy8PQdNNUrcyLM.webp?width=714&height=1040",
+  "lien": "https://sushiclub-portemaillot.fr/"
  },
  {
   "nom": "Afendi",
@@ -308,6 +438,17 @@ const RESTAURANTS = [
   "lien": "https://noura.com/en/brunch"
  },
  {
+  "nom": "LiBeyrouth",
+  "categorie": "libanais",
+  "formule": "Buffet libanais à volonté fait maison : mezzés, plat du jour et desserts",
+  "prix": "Midi 15,90 €",
+  "adresse": "72 rue Mouffetard, 75005 Paris",
+  "arrondissement": "Paris 5e",
+  "metro": "Place Monge (ligne 7)",
+  "photo": "https://www.lespiedsdansleplat.com/images/restos/resto-libeyrouth-gd.webp",
+  "lien": "https://www.instagram.com/restaurant_libeyrouth"
+ },
+ {
   "nom": "Gruppomimo Paris 11",
   "categorie": "italien",
   "formule": "Buffet italien à volonté midi et soir : antipasti, pizzas, pâtes, desserts",
@@ -374,6 +515,28 @@ const RESTAURANTS = [
   "lien": "https://bianca-trattoria.fr/brunch/"
  },
  {
+  "nom": "Eataly Paris Marais",
+  "categorie": "italien",
+  "formule": "Dimanche soir, buffet Pasta, Pizza e Basta à volonté, boisson incluse",
+  "prix": "Dimanche soir 34 € · Brunch dimanche 49 €",
+  "adresse": "37 rue Sainte-Croix de la Bretonnerie, 75004 Paris",
+  "arrondissement": "Paris 4e",
+  "metro": "Hôtel de Ville (lignes 1 et 11)",
+  "photo": "https://eataly.fr/cdn/shop/articles/pasta-e-pizza.jpg?v=1733491755&width=1100",
+  "lien": "https://eataly.fr/blogs/notre-blog/buffet-a-volonte-pasta-e-pizza"
+ },
+ {
+  "nom": "Marcella",
+  "categorie": "italien",
+  "formule": "Italo Brunch à volonté le week-end : buffet salé et sucré italien",
+  "prix": "Brunch week-end 35 €",
+  "adresse": "1 boulevard de Courcelles, 75008 Paris",
+  "arrondissement": "Paris 8e",
+  "metro": "Villiers (lignes 2 et 3)",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Spaghettata.JPG/960px-Spaghettata.JPG",
+  "lien": "https://marcella.fr/brunch/"
+ },
+ {
   "nom": "BBQ Cadet",
   "categorie": "coreen",
   "formule": "Barbecue coréen à volonté, le soir tous les jours",
@@ -416,6 +579,105 @@ const RESTAURANTS = [
   "metro": "République (lignes 3, 5, 8, 9 et 11)",
   "photo": "https://lacantinecoreenne.fr/images/dish1.webp",
   "lien": "https://lacantinecoreenne.fr/"
+ },
+ {
+  "nom": "Maison Séoul",
+  "categorie": "coreen",
+  "formule": "Menu coréen à volonté : entrées, kimbap, bibimbap et barbecue",
+  "prix": "29,80 € par personne",
+  "adresse": "208 rue du Faubourg Saint-Martin, 75010 Paris",
+  "arrondissement": "Paris 10e",
+  "metro": "Gare de l'Est (lignes 4, 5 et 7)",
+  "photo": "https://ams3.digitaloceanspaces.com/tmi-images/maison_seoul_710/menu/dishes/ykWGMsDZYggbPBtqe.png",
+  "lien": "https://maisonseoul.fr/menu"
+ },
+ {
+  "nom": "La Cantine Coréenne Élysée",
+  "categorie": "coreen",
+  "formule": "Buffet coréen à volonté le soir et le samedi",
+  "prix": "32,80 € par personne",
+  "adresse": "7 rue de Ponthieu, 75008 Paris",
+  "arrondissement": "Paris 8e",
+  "metro": "Franklin D. Roosevelt (lignes 1 et 9)",
+  "photo": "https://assets.joinoko.com/legacy/ad5c17fb71d5f9a4b2ba3018/c89b71eb-2746-4287-8bb6-e457e6c5f9a3.jpg",
+  "lien": "https://lacantinecoreenne75008.fr/"
+ },
+ {
+  "nom": "À Table",
+  "categorie": "indien",
+  "formule": "Buffet iranien fait maison à volonté, brunch le dimanche",
+  "prix": "Midi 17,90 € · Soir 24,90 €",
+  "adresse": "92 rue de la Réunion, 75020 Paris",
+  "arrondissement": "Paris 20e",
+  "metro": "Alexandre Dumas (ligne 2)",
+  "photo": "https://www.a-tableparis.fr/wp-content/uploads/2022/07/PHOTO-2022-07-20-14-56-36-1.jpg",
+  "lien": "https://a-table-paris.fr/fr/services"
+ },
+ {
+  "nom": "K'si",
+  "categorie": "indien",
+  "formule": "Buffet indien et iranien à volonté : currys, tandoori, kebabs et desserts",
+  "prix": "Midi 18,90 € · Soir et week-end 23,90 €",
+  "adresse": "28 rue Condorcet, 75009 Paris",
+  "arrondissement": "Paris 9e",
+  "metro": "Poissonnière (ligne 7)",
+  "photo": "https://cdn.thefork.com/tf-lab/image/upload/w_3840,c_fill,q_auto,f_auto/customer/eb36e3ff-444b-4c15-82ec-a01e367b2210/4435812a-b9a2-46c6-9ef2-9e94ed934f26.jpg",
+  "lien": "https://www.threads.com/@restaurant.ksi"
+ },
+ {
+  "nom": "Jaipur Café",
+  "categorie": "indien",
+  "formule": "Dégustation indienne et pakistanaise à volonté, brunch le week-end",
+  "prix": "Soir dès 24,90 € · Brunch week-end 29 €",
+  "adresse": "15-17 rue des Messageries, 75010 Paris",
+  "arrondissement": "Paris 10e",
+  "metro": "Poissonnière (ligne 7)",
+  "photo": "https://www.jaipurcafe.fr/img/volonte2.jpg",
+  "lien": "https://www.jaipurcafe.fr/buffet-volonte"
+ },
+ {
+  "nom": "Le Chalet Savoyard",
+  "categorie": "francais",
+  "formule": "Raclette à la meule à volonté, charcuterie comprise, dès 2 personnes",
+  "prix": "Midi et soir dès 29 €",
+  "adresse": "58 rue de Charonne, 75011 Paris",
+  "arrondissement": "Paris 11e",
+  "metro": "Ledru-Rollin (ligne 8)",
+  "photo": "https://www.chalet-savoyard.fr/assets/img/insta-raclette-meule-1035.webp",
+  "lien": "https://chalet-savoyard.fr/specialites.html"
+ },
+ {
+  "nom": "Les Marmottes",
+  "categorie": "francais",
+  "formule": "Raclette à volonté, 5 fromages au choix, dès 2 personnes",
+  "prix": "Midi et soir dès 29 €",
+  "adresse": "26 rue de la Grande Truanderie, 75001 Paris",
+  "arrondissement": "Paris 1er",
+  "metro": "Étienne Marcel (ligne 4)",
+  "photo": "https://www.pariszigzag.fr/wp-content/uploads/2023/11/Les-Marmottes.webp",
+  "lien": "https://www.restaurantlesmarmottes.fr/"
+ },
+ {
+  "nom": "Les Fondus de la Raclette",
+  "categorie": "francais",
+  "formule": "Raclette de Savoie à volonté, fromage et pommes de terre resservis",
+  "prix": "Midi et soir dès 30 €",
+  "adresse": "107 avenue Parmentier, 75011 Paris",
+  "arrondissement": "Paris 11e",
+  "metro": "Parmentier (ligne 3)",
+  "photo": "https://lesfondusdelaraclette.fr/wp-content/uploads/2025/07/concept-unique-fdr.webp",
+  "lien": "https://lesfondusdelaraclette.fr/menu/parmentier-11e"
+ },
+ {
+  "nom": "Oma Beaurepaire",
+  "categorie": "francais",
+  "formule": "Raclette halal à volonté tout l'hiver, appareil sur la table, dès 2 personnes",
+  "prix": "Midi et soir 30 €",
+  "adresse": "6 rue Beaurepaire, 75010 Paris",
+  "arrondissement": "Paris 10e",
+  "metro": "République (lignes 3, 5, 8, 9 et 11)",
+  "photo": "https://omabeaurepaire.com/assets/img/raclette-a-volonte-appareil-table-oma-640.webp",
+  "lien": "https://omabeaurepaire.com/raclette-halal-paris/"
  },
  {
   "nom": "Fuero",
@@ -471,6 +733,72 @@ const RESTAURANTS = [
   "metro": "Les Halles (ligne 4)",
   "photo": "https://images.squarespace-cdn.com/content/v1/6a7dc31d0b80f22afe224cbd/b0b19c1f-d8db-4ab8-98b9-b694dad743e6/78441C43-FB6D-4B0A-9366-674DF0791CFB.PNG",
   "lien": "https://www.lebouquetgarni.fr/brunch"
+ },
+ {
+  "nom": "Casa Loca",
+  "categorie": "brunch",
+  "formule": "Brunch tout compris le week-end : buffet, boissons et cocktails à volonté",
+  "prix": "Brunch week-end 29 €",
+  "adresse": "12 boulevard de Sébastopol, 75004 Paris",
+  "arrondissement": "Paris 4e",
+  "metro": "Châtelet (lignes 1, 4, 7, 11 et 14)",
+  "photo": "https://cdn.thefork.com/tf-lab/image/upload/w_664,c_fill,g_auto,q_auto,f_auto/restaurant/6e792a7d-3a1e-4064-bff5-5499681d165d/5feed572-44cf-4941-abff-efb16ac29756.jpg",
+  "lien": "https://www.casa-loca.fr/brunch-tout-compris/"
+ },
+ {
+  "nom": "Le Dix",
+  "categorie": "brunch",
+  "formule": "Brunch du dimanche : buffet salé et sucré à volonté, boissons incluses",
+  "prix": "Brunch dimanche 32,90 €",
+  "adresse": "70 rue du Faubourg Saint-Martin, 75010 Paris",
+  "arrondissement": "Paris 10e",
+  "metro": "Château d'Eau (ligne 4)",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Croissants-2.jpg/960px-Croissants-2.jpg",
+  "lien": "https://restaurantledix.fr/brunch"
+ },
+ {
+  "nom": "L'Atelier des Batignolles",
+  "categorie": "brunch",
+  "formule": "Brunch du dimanche à volonté : œufs, pancakes, pâtisseries et plats chauds",
+  "prix": "Brunch dimanche 32 €",
+  "adresse": "12 rue des Batignolles, 75017 Paris",
+  "arrondissement": "Paris 17e",
+  "metro": "Rome (ligne 2)",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Croissants-2.jpg/960px-Croissants-2.jpg",
+  "lien": "https://latelierdesbatignolles.fr/fr/services"
+ },
+ {
+  "nom": "Benoît Castel",
+  "categorie": "brunch",
+  "formule": "Brunch à volonté le week-end : viennoiseries, plats chauds et pâtisseries",
+  "prix": "Brunch week-end 38 €",
+  "adresse": "150 rue de Ménilmontant, 75020 Paris",
+  "arrondissement": "Paris 20e",
+  "metro": "Gambetta (lignes 3 et 3bis)",
+  "photo": "https://benoitcastel.com/cdn/shop/files/J0A0519.jpg?v=1786173215&width=3840",
+  "lien": "https://benoitcastel.com/pages/brunch-a-volonte"
+ },
+ {
+  "nom": "OFF Paris Seine",
+  "categorie": "brunch",
+  "formule": "Brunch à volonté le week-end sur la Seine, buffet fait maison",
+  "prix": "Brunch week-end 52 €",
+  "adresse": "86 quai d'Austerlitz, 75013 Paris",
+  "arrondissement": "Paris 13e",
+  "metro": "Gare d'Austerlitz (lignes 5 et 10)",
+  "photo": "https://cdn.prod.website-files.com/67befba6949ce22a5643fc33/67befba6949ce22a56440028_66336041f54efb3c93035c63_DSC08541.avif",
+  "lien": "https://www.offparisseine.com/brunch"
+ },
+ {
+  "nom": "Solis",
+  "categorie": "brunch",
+  "formule": "Brunch iodé à volonté le week-end : buffet méditerranéen et fruits de mer",
+  "prix": "Brunch week-end 59 €",
+  "adresse": "39 avenue de Wagram, 75017 Paris",
+  "arrondissement": "Paris 17e",
+  "metro": "Ternes (ligne 2)",
+  "photo": "https://restaurantsolis.com/wp-content/uploads/2026/10/brunch-Solis-resized.avif",
+  "lien": "https://restaurantsolis.com/menu-brunch/"
  }
 ];
 const CATEGORIES = [
@@ -503,6 +831,18 @@ const CATEGORIES = [
   "nom": "Coréen à volonté",
   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Korean_barbeque-Galbi-15.jpg/960px-Korean_barbeque-Galbi-15.jpg",
   "alt": "Barbecue coréen"
+ },
+ {
+  "id": "indien",
+  "nom": "Indien & Iranien à volonté",
+  "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Indian_Thali.jpg/960px-Indian_Thali.jpg",
+  "alt": "Thali indien"
+ },
+ {
+  "id": "francais",
+  "nom": "Français à volonté",
+  "photo": "https://lesfondusdelaraclette.fr/wp-content/uploads/2025/07/concept-unique-fdr.webp",
+  "alt": "Raclette française"
  },
  {
   "id": "brunch",
