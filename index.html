@@ -92,7 +92,7 @@
 </header>
 <main>
   <h2 class="titre" id="titre">Choisis ta cuisine</h2>
-  <button class="agenda-bande" id="agenda-bande" onclick="ouvrirAgenda()"><svg viewBox="0 0 24 24" fill="#f5c542" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Mes favoris<span class="compte" id="agenda-compte">0</span></button>
+  <button class="agenda-bande" id="agenda-bande" onclick="ouvrirAgenda()"><svg viewBox="0 0 24 24" fill="#f5c542" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Mes restos favoris<span class="compte" id="agenda-compte">0</span></button>
   <nav class="menu" id="menu"></nav>
   <button class="retour" id="retour" onclick="retourMenu()">← Retour au menu</button>
   <section class="liste" id="liste"></section>
@@ -882,14 +882,14 @@ function ouvrirAgenda(garderPosition){
   const y=window.scrollY;
   menu.style.display="none";
   document.getElementById("agenda-bande").style.display="none";
-  titre.textContent="Mes favoris";
+  titre.textContent="Mes restos favoris";
   retour.style.display="inline-block";
   retourBas.style.display="inline-block";
   const items=RESTAURANTS.filter(r=>favoris.has(r.nom));
   liste.innerHTML="";
   items.forEach(r=>liste.appendChild(creerCarte(r)));
   liste.classList.add("ouverte");
-  vide.textContent="Tu n'as pas encore de favori. Touche le cœur d'un restaurant, ou le bouton « Ajouter aux favoris », pour le garder ici. ❤️";
+  vide.textContent="Tu n'as pas encore de resto favori. Touche le cœur d'un restaurant, ou le bouton « Ajouter aux favoris », pour le garder ici. ❤️";
   vide.style.display=items.length?"none":"block";
   window.scrollTo(0,garderPosition?y:0);
 }
@@ -927,7 +927,7 @@ function creerCarte(r){
     '<div class="boutons">'+
       '<a class="carte-lien" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.nom+" "+r.adresse)+'">🗺️ Itinéraire</a>'+
       '<a class="plus" target="_blank" rel="noopener" href="'+r.lien+'">Site officiel</a>'+
-      '<button class="agenda'+(favoris.has(r.nom)?' dedans':'')+'" data-agenda="'+r.nom.replace(/"/g,'&quot;')+'">'+(favoris.has(r.nom)?'✓ Dans mes favoris':'Ajouter aux favoris')+'</button>'+
+      '<button class="agenda'+(favoris.has(r.nom)?' dedans':'')+'" data-agenda="'+r.nom.replace(/"/g,'&quot;')+'">'+(favoris.has(r.nom)?'✓ Dans mes restos favoris':'Ajouter aux favoris')+'</button>'+
       '<a class="whatsapp" target="_blank" rel="noopener" href="'+lienWhatsApp(r)+'">'+BULLE+'Partager sur WhatsApp</a>'+
     '</div>';
   infos.querySelector("[data-agenda]").onclick=()=>basculerFavori(r.nom);
